@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="从十二个关于友谊的小场景，看看你在人群里是哪种人格。">
+<title>后会友期人格测试</title>
+<style>
+:root{color-scheme:light;--ink:#173b34;--muted:#4e6259;--paper:#fffdf4;--line:#cbd3bf;--orange:#f4ad7c}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 14px;background:#dce6d6;color:var(--ink);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background-image:radial-gradient(#49695738 1px,transparent 1px);background-size:19px 19px}
+main{width:min(100%,610px);background:var(--paper);border:1px solid var(--ink);box-shadow:7px 8px 0 #173b343b;border-radius:8px;overflow:hidden}
+header{height:48px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:14px;font-weight:650}
+section{padding:clamp(22px,6vw,44px)}[hidden]{display:none!important}h1,h2,p{margin:0}h1{font:800 clamp(40px,9vw,73px)/1.12 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:-.055em}h2{font-size:clamp(22px,5vw,30px);line-height:1.4}p{color:var(--muted)}.home,.loading,.result{text-align:center}.home p{margin:22px auto;max-width:26em}.stamp{display:grid;place-items:center;margin:5px auto 28px;width:110px;height:84px;background:var(--orange);border:4px double var(--ink);transform:rotate(-8deg);font-size:42px;line-height:1}.stamp span{transform:rotate(8deg)}small{display:block;color:var(--muted);font-size:14px;margin-top:12px}
+button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid #a74621;outline-offset:3px}.primary{background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:6px;padding:11px 23px;font-weight:700}.primary:hover{background:#28564b}.progress-row{display:flex;justify-content:space-between;margin-bottom:8px;color:var(--muted);font-size:14px}progress{display:block;width:100%;height:8px;accent-color:var(--ink);margin-bottom:25px}.choices{display:grid;gap:10px;margin:22px 0 12px}.choice{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;background:transparent}.choice:hover,.choice[aria-pressed=true]{background:#e6eedc;border-color:var(--ink)}.letter{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#dfe7d5;font-size:13px;font-weight:700}.back{padding:7px 0;border:0;background:none;text-decoration:underline;text-underline-offset:4px}.back:disabled{visibility:hidden}.result h2{font-size:clamp(34px,8vw,52px);color:#a54325;margin-bottom:12px}.result p{margin:0 auto 15px;max-width:27em}.result blockquote{margin:24px 0;padding:15px;border-block:1px dashed var(--line);font-size:18px;font-weight:650}.loading{padding-block:70px}.loading p{margin-top:12px}.loading .stamp{animation:bob 1s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-7px) rotate(5deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><span>后会友期</span><span>人格测试</span></header>
+<section id="home" class="home">
+<div class="stamp" aria-hidden="true"><span>✉</span></div>
+<h1>后会友期<br>人格测试</h1>
+<p>你会怎样和朋友走近，又会怎样和久未见面的人重新聊起来？想一想平时的自己，选出最贴近你的答案。</p>
+<button id="start" class="primary">开始测试</button>
+<small>12 道题 · 约 2 分钟</small>
+</section>
+<section id="quiz" hidden>
+<div class="progress-row"><span id="category"></span><span id="number"></span></div>
+<progress id="progress" max="12" value="1" aria-label="答题进度"></progress>
+<h2 id="question" tabindex="-1"></h2>
+<div id="choices" class="choices"></div>
+<button id="back" class="back">上一题</button>
+</section>
+<section id="loading" class="loading" hidden>
+<div class="stamp" aria-hidden="true"><span>✉</span></div>
+<h2 tabindex="-1">正在整理你的答案</h2>
+<p id="status" role="status"></p>
+</section>
+<section id="result" class="result" hidden>
+<div class="stamp" aria-hidden="true"><span>✦</span></div>
+<p>你的后会友期人格是</p>
+<h2 tabindex="-1">文吉儿人格</h2>
+<p>朋友随口说起的一件小事，你下次见面还记得。很久没联系也没关系，一句「我今天碰到个事，想起你了」，就能接上几个月前的话。</p>
+<p>散场时说的「下次见」，你会找一天真的约上。至于那家上次没吃成的店，你还收藏着。</p>
+<blockquote>「下次见。先别走，下次是哪天？」</blockquote>
+<button id="restart" class="primary">再测一次</button>
+</section>
+</main>
+<script>
+const questions = [
+  ["初次见面","朋友带了一个你不认识的人来吃饭。你通常会怎么开场？",["从最近在看的剧或玩的游戏聊起","先听听他们在聊什么，有共鸣再接话","问问两个人是怎么认识的","顺着菜单聊，看看大家想点什么"]],
+  ["初次见面","刚认识一个挺聊得来的人，分别后你最可能做什么？",["把刚才提到的链接发过去","等下次碰面再继续聊","直接问对方下周要不要一起玩","回想一下刚才哪段聊天最有意思"]],
+  ["日常联络","你忙了两周，终于有空看群聊。你会先做什么？",["翻翻错过的消息，挑几条回","说一声我忙完了，问问大家最近怎样","发一张这两周最想分享的照片","先私聊一个朋友，问问最近有什么新鲜事"]],
+  ["日常联络","朋友发来一句「今天好烦」，你最自然的反应是？",["问发生了什么，让对方慢慢说","问对方想吐槽一下，还是想一起想办法","说有空可以打电话，或者出来走走","先发一句我在，等对方想说时再聊"]],
+  ["一起相处","周末四个人约见面，大家都说「随便，你们定」。你会？",["列两个方案，让大家挑一下","先确认时间，地点到时再定","挑一家之前有人提过的店","问问谁最不方便，先按那个人的情况来"]],
+  ["一起相处","和好朋友相处时，哪个瞬间最让你觉得自在？",["各忙各的，偶尔搭两句话","一个小话题越聊越远，不知不觉到了深夜","一起完成一件原本挺麻烦的事","临时起意去一个地方，意外玩得很开心"]],
+  ["相处分歧","朋友临时取消了你期待很久的约会。你通常会？",["问下原因，顺手约个新的时间","说一声有点失落，再看能不能改期","先安排自己的晚上，过几天再联系","请对方下次有空的时候主动约我"]],
+  ["相处分歧","聊完天才意识到自己可能误解了朋友，你会怎么做？",["发消息确认刚才那句话的意思","直接说我刚才可能理解错了","等情绪平复，找个时间当面聊","先回想一下语境，决定有没有必要再提"]],
+  ["久别重逢","一个很久没联系的朋友突然说要来你的城市，你最想怎么安排？",["约顿饭，把这几年的近况补上","带对方去一个自己现在常去的地方","去以前一起去过的地方看看","先问对方有什么计划，有空碰面就好"]],
+  ["久别重逢","翻到一张几年前和朋友拍的照片，你最可能？",["发给对方，说居然还留着这张","翻翻同一天的其他照片","收藏起来，下次见面时给对方看","顺便问一句最近怎么样"]],
+  ["下次见面","和朋友分别时，你说「下次见」通常意味着什么？",["这几天就会再聊时间","想到合适的活动时会叫上对方","相信以后总能再见上","今天过得很开心，想把这句话告诉对方"]],
+  ["下次见面","如果可以给未来的自己留一条关于友谊的提醒，你会写哪句？",["想见谁，就先发条消息","留一点没安排的时间给朋友","记住那些相处得很舒服的人","有些话可以早点说，不必等到分别"]]
+];
+const byId = id => document.getElementById(id);
+const sections = [...document.querySelectorAll('main > section')];
+let index = 0;
+let answers = [];
+function show(id) {
+  for (const section of sections) section.hidden = section.id !== id;
+  byId(id).querySelector('[tabindex="-1"]')?.focus();
+}
+function renderQuestion() {
+  const [category, question, options] = questions[index];
+  byId('category').textContent = category;
+  byId('number').textContent = (index + 1) + ' / ' + questions.length;
+  byId('progress').value = index + 1;
+  byId('question').textContent = question;
+  byId('back').disabled = index === 0;
+  byId('choices').replaceChildren(...options.map((text, option) => {
+    const button = document.createElement('button');
+    button.className = 'choice';
+    button.setAttribute('aria-pressed', String(answers[index] === option));
+    const letter = document.createElement('span');
+    letter.className = 'letter';
+    letter.setAttribute('aria-hidden', 'true');
+    letter.textContent = 'ABCD'[option];
+    button.append(letter, document.createTextNode(text));
+    button.addEventListener('click', () => {
+      answers[index] = option;
+      if (index === questions.length - 1) {
+        showResult();
+        return;
+      }
+      index++;
+      renderQuestion();
+    });
+    return button;
+  }));
+  show('quiz');
+}
+function showResult() {
+  byId('status').textContent = '正在回顾你的相处习惯…';
+  show('loading');
+  setTimeout(() => { byId('status').textContent = '正在生成你的后会友期画像…'; }, 850);
+  setTimeout(() => show('result'), 1800);
+}
+byId('start').addEventListener('click', renderQuestion);
+byId('back').addEventListener('click', () => {
+  index--;
+  renderQuestion();
+});
+byId('restart').addEventListener('click', () => {
+  index = 0;
+  answers = [];
+  renderQuestion();
+});
+</script>
+</body>
+</html>
